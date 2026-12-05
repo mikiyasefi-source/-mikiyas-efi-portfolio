@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Mikiyas Efi — Personal Portfolio",
+    "slug": "mikiyas-efi-portfolio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "mikiyas-portfolio",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0C0C0C",
+    "icon": "./assets/photo.jpg",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mikiyasefi.portfolio"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/photo.jpg",
+        "backgroundColor": "#0C0C0C"
+      },
+      "package": "com.mikiyasefi.portfolio"
+    },
+   "web": {
+  "bundler": "metro",
+  "output": "single",
+  "favicon": "./assets/photo.jpg"
+},
+    "plugins": [
+      "expo-router",
+      "expo-asset",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

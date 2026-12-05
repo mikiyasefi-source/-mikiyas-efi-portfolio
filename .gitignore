@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+
+# Production build
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
