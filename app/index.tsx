@@ -795,8 +795,9 @@ function FirstScreen3DHero({
           left: 0;
           right: 0;
           bottom: 0;
-          width: 100vw;
+          width: 100%;
           height: 100vh;
+          height: 100dvh;
           overflow: hidden;
           perspective: 1400px;
           background: linear-gradient(180deg, #4f0f1a 0%, #852831 33%, #b45355 55%, #daa493 78%, #ead3c1 100%);
@@ -1125,6 +1126,7 @@ function FirstScreen3DHero({
         .v-ui button, .v-ui a {
           pointer-events: auto;
           font-family: "Inter Tight", sans-serif;
+          touch-action: manipulation;
         }
         .v-tag {
           position: absolute;
@@ -1304,6 +1306,7 @@ function FirstScreen3DHero({
         .v-nav-case {
           position: absolute;
           bottom: calc(150 * var(--n));
+          z-index: 26;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -1314,15 +1317,22 @@ function FirstScreen3DHero({
           cursor: pointer;
           opacity: 0;
           pointer-events: none;
+          visibility: hidden;
           transition: opacity 0.3s ease;
+        }
+        .v-stage:not(.is-case) .v-nav-case {
+          opacity: 0 !important;
+          pointer-events: none !important;
+          visibility: hidden;
         }
         .v-stage.is-case .v-nav-case {
           opacity: 1;
           pointer-events: auto;
+          visibility: visible;
         }
         .v-nav-case.prev { left: calc(95 * var(--n)); }
         .v-nav-case.next { right: calc(95 * var(--n)); }
-        .v-nav-case.prev.dim { opacity: 0.45; }
+        .v-stage.is-case .v-nav-case.prev.dim { opacity: 0.55; }
         .v-nav-case .v-c {
           width: calc(50 * var(--n));
           height: calc(50 * var(--n));
@@ -1358,23 +1368,39 @@ function FirstScreen3DHero({
         .v-enter {
           position: absolute;
           right: calc(32 * var(--n));
-          bottom: calc(20 * var(--n));
-          z-index: 25;
-          background: rgba(12, 12, 12, 0.86);
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.28);
-          padding: calc(10 * var(--n)) calc(18 * var(--n));
-          font-weight: 700;
-          font-size: calc(13 * var(--n));
-          letter-spacing: 0.08em;
+          bottom: calc(24 * var(--n));
+          z-index: 28;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: calc(10 * var(--n));
+          min-height: calc(54 * var(--n));
+          padding: calc(14 * var(--n)) calc(28 * var(--n));
+          border-radius: 999px;
+          background: linear-gradient(135deg, #ff9a2e 0%, #ffb85c 100%);
+          color: #140905;
+          border: 2px solid rgba(255, 255, 255, 0.9);
+          font-weight: 800;
+          font-size: calc(15 * var(--n));
+          letter-spacing: 0.06em;
           text-transform: uppercase;
           cursor: pointer;
-          backdrop-filter: blur(8px);
-          transition: transform 0.2s ease, background-color 0.2s ease;
+          box-shadow:
+            0 calc(10 * var(--n)) calc(28 * var(--n)) rgba(0, 0, 0, 0.38),
+            0 0 0 calc(1 * var(--n)) rgba(255, 154, 46, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.65);
+          transition: transform 0.22s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s ease, filter 0.22s ease;
         }
         .v-enter:hover {
-          background: rgba(12, 12, 12, 0.98);
-          transform: translateY(-2px);
+          transform: translateY(calc(-3 * var(--n))) scale(1.03);
+          filter: brightness(1.05);
+          box-shadow:
+            0 calc(14 * var(--n)) calc(34 * var(--n)) rgba(0, 0, 0, 0.45),
+            0 0 calc(22 * var(--n)) rgba(255, 154, 46, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        .v-enter:active {
+          transform: translateY(calc(1 * var(--n))) scale(0.98);
         }
 
         .v-m-only { display: none; }
@@ -1382,6 +1408,8 @@ function FirstScreen3DHero({
         /* Small screens (<= 820px) */
         @media (max-width: 820px) {
           .v-stage {
+            height: 100vh;
+            height: 100dvh;
             background: var(--stage-900);
           }
           .v-frame .v-wm,
@@ -1497,19 +1525,26 @@ function FirstScreen3DHero({
           .v-desc .v-num { display: none; }
 
           .v-nav-case {
-            bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh);
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+            z-index: 26;
             flex-direction: row;
+            align-items: center;
             gap: 8px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #3a0a14;
+            border-radius: 999px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
           }
-          .v-nav-case.prev { left: 6vw; }
-          .v-nav-case.next { right: 6vw; flex-direction: row-reverse; }
-          .v-nav-case .v-c { width: 42px; height: 42px; }
-          .v-nav-case .v-c svg { width: 20px; height: 20px; }
-          .v-nav-case span { font-size: 12.5px; text-align: left; }
+          .v-nav-case.prev { left: 12px; padding: 5px 14px 5px 5px; }
+          .v-nav-case.next { right: 12px; flex-direction: row-reverse; padding: 5px 5px 5px 14px; }
+          .v-stage.is-case .v-nav-case.prev.dim { opacity: 0.72; }
+          .v-nav-case .v-c { width: 36px; height: 36px; flex-shrink: 0; }
+          .v-nav-case .v-c svg { width: 18px; height: 18px; }
+          .v-nav-case span { font-size: 12.5px; font-weight: 700; text-align: left; white-space: nowrap; }
           .v-nav-case span br { display: none; }
 
           .v-hint {
-            bottom: 18px;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
             font-size: 11px;
             gap: 6px;
           }
@@ -1518,20 +1553,28 @@ function FirstScreen3DHero({
           .v-enter {
             left: 50%;
             right: auto;
-            bottom: 56px;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 56px);
             transform: translateX(-50%);
-            font-size: 11.5px;
-            padding: 8px 14px;
+            width: min(88vw, 350px);
+            min-height: 52px;
+            padding: 13px 22px;
+            font-size: 14px;
+            letter-spacing: 0.05em;
             white-space: nowrap;
           }
           .v-enter:hover {
-            transform: translateX(-50%) translateY(-2px);
+            transform: translateX(-50%) translateY(-2px) scale(1.02);
+          }
+          .v-enter:active {
+            transform: translateX(-50%) translateY(1px) scale(0.98);
           }
           .v-stage.is-case .v-enter {
-            top: 12px;
-            bottom: auto;
-            font-size: 11px;
-            padding: 7px 12px;
+            top: auto;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+            width: min(88vw, 350px);
+            min-height: 50px;
+            padding: 12px 20px;
+            font-size: 14px;
           }
         }
 
@@ -1627,8 +1670,8 @@ function FirstScreen3DHero({
       });
 
     const getSize = () => ({
-      W: stage.clientWidth || window.innerWidth,
-      H: stage.clientHeight || window.innerHeight,
+      W: stage.clientWidth || window.visualViewport?.width || window.innerWidth,
+      H: stage.clientHeight || window.visualViewport?.height || window.innerHeight,
     });
 
     const resetTilt = () => {
@@ -1675,13 +1718,17 @@ function FirstScreen3DHero({
         return { s, x: W / 2 - 805 * s, y: H - 790 * s, mobile };
       }
 
-      const navH = 0.022 * H + 42 + 22;
-      const uiBottom = 62 + (ticketEl.offsetHeight || 150) + 18 + Math.max(60, descEl.offsetHeight || 72) + 14;
+      const navH = Math.max(128, Math.round(0.015 * H + 122));
+      const descBottom = descEl.offsetTop + (descEl.offsetHeight || 72);
+      const uiBottom = Math.max(240, descBottom + 12);
       const s = Math.min((W - 28) / 905, Math.max(0.2, (H - navH - uiBottom) / (762 - 95)));
       return { s, x: W / 2 - 720 * s, y: H - navH - 762 * s, mobile };
     };
 
     const place = (m: 'hero' | 'case') => {
+      if (getSize().W <= 820) {
+        stage.style.setProperty('--th', `${ticketEl.offsetHeight || 150}px`);
+      }
       const p = pose(m);
       frame.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
       frame.classList.toggle('d-fade', !p.mobile);
@@ -1692,7 +1739,6 @@ function FirstScreen3DHero({
         fitHero(p);
       } else if (p.mobile && mBadgeBox) {
         stage.style.setProperty('--mbs', String((mBadgeBox.offsetWidth || 110) / 582));
-        stage.style.setProperty('--th', `${ticketEl.offsetHeight || 150}px`);
       }
     };
 
@@ -2143,6 +2189,7 @@ function FirstScreen3DHero({
     };
     window.addEventListener('resize', onResize);
     window.addEventListener('orientationchange', onResize);
+    window.visualViewport?.addEventListener('resize', onResize);
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
     ro?.observe(stage);
 
@@ -2388,6 +2435,7 @@ function FirstScreen3DHero({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
 
       document.documentElement.style.height = prevHtmlHeight;
       document.documentElement.style.overflow = prevHtmlOverflow;
@@ -2410,8 +2458,6 @@ function FirstScreen3DHero({
               left: 0,
               right: 0,
               bottom: 0,
-              width: '100vw',
-              height: '100vh',
               overflow: 'hidden',
               zIndex: 9999,
               background: 'linear-gradient(180deg, #4f0f1a 0%, #852831 33%, #b45355 55%, #daa493 78%, #ead3c1 100%)',
@@ -2922,9 +2968,9 @@ function FirstScreen3DHero({
               >
                 <Text style={{ color: '#ffffff', fontWeight: '700', fontSize: 14 }}>{activeCase.key}</Text>
                 <Text style={{ color: '#f0d6c6', fontSize: 13, lineHeight: 19 }}>{activeCase.text}</Text>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginTop: 4 }}>
                   <Pressable
-                    style={s.secondaryBtn}
+                    style={[s.secondaryBtn, { paddingHorizontal: 12, paddingVertical: 9 }]}
                     onPress={() =>
                       nativeCaseIdx === 0
                         ? setNativeMode('hero')
@@ -2939,7 +2985,7 @@ function FirstScreen3DHero({
                     0{nativeCaseIdx + 1} / 0{VALMONTE_CASES.length}
                   </Text>
                   <Pressable
-                    style={s.primaryBtn}
+                    style={[s.primaryBtn, { paddingHorizontal: 14, paddingVertical: 9 }]}
                     onPress={() => setNativeCaseIdx((i) => (i + 1) % VALMONTE_CASES.length)}
                   >
                     <Text style={s.primaryBtnText}>next case â†’</Text>
@@ -2954,11 +3000,29 @@ function FirstScreen3DHero({
       {/* Bottom Enter Portfolio Button */}
       <View style={{ paddingHorizontal: isWideNative ? 28 : 16, paddingBottom: Platform.OS === 'ios' ? 28 : 16 }}>
         <Pressable
-          style={[s.primaryBtn, { maxWidth: 1120, width: '100%', alignSelf: 'center' }]}
+          style={[
+            s.primaryBtn,
+            {
+              maxWidth: 1120,
+              width: '100%',
+              minHeight: 54,
+              paddingVertical: 15,
+              borderRadius: 16,
+              borderWidth: 2,
+              borderColor: 'rgba(255,255,255,0.88)',
+              shadowColor: '#000',
+              shadowOpacity: 0.35,
+              shadowRadius: 12,
+              elevation: 8,
+              alignSelf: 'center',
+            },
+          ]}
           onPress={() => onEnterPortfolio('Home')}
         >
-          <Text style={s.primaryBtnText}>Enter Mikiyas Portfolio â†’</Text>
-          <ArrowUpRight size={16} color={THEME.bg} />
+          <Text style={[s.primaryBtnText, { fontSize: 16, fontWeight: '900', letterSpacing: 0.6 }]}>
+            Enter Mikiyas Portfolio â†’
+          </Text>
+          <ArrowUpRight size={18} color={THEME.bg} />
         </Pressable>
       </View>
     </View>
